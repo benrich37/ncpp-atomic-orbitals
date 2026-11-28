@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ncpp-atomic-orbitals"
+version = "0.1.0"
+description = "Pseudo-atomic orbitals (PP_CHI) for norm-conserving UPF pseudopotentials, computed from the file's own potentials"
+readme = "README.md"
+requires-python = ">=3.10"
+# TODO: licence. The copyright holder is not confirmed yet; no licence has been chosen.
+# pylibxc (libxc's Python bindings) is also required for solving, but is not on PyPI: install it from
+# conda-forge (`conda install -c conda-forge pylibxc`), see README.
+dependencies = ["numpy", "scipy"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+ncpp-atomic-orbitals = "ncpp_atomic_orbitals.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
